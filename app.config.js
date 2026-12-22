@@ -1,7 +1,6 @@
 // Expo 앱 설정
-// bundleIdentifier / package 는 임시값(com.neep305.readingquest)이다.
-// 스토어에 처음 제출하기 전에 본인 소유 식별자로 확정해야 하며,
-// 한 번 제출한 뒤에는 바꿀 수 없으니 제출 전 반드시 확인할 것 (README 참고).
+// bundleIdentifier / package 는 com.jason.readingquest 로 확정됐다 (2026-12-23).
+// 스토어에 처음 제출한 뒤에는 바꿀 수 없으니 제출 전 반드시 확인할 것 (README 참고).
 module.exports = {
   expo: {
     name: '독서 퀘스트',
@@ -18,7 +17,7 @@ module.exports = {
     },
     ios: {
       supportsTablet: true,
-      bundleIdentifier: 'com.neep305.readingquest',
+      bundleIdentifier: 'com.jason.readingquest',
       infoPlist: {
         NSCameraUsageDescription:
           '책 표지를 찍거나 뒷표지 바코드를 스캔해 실제 책 표지를 찾기 위해 카메라를 사용합니다.',
@@ -27,7 +26,7 @@ module.exports = {
       },
     },
     android: {
-      package: 'com.neep305.readingquest',
+      package: 'com.jason.readingquest',
       adaptiveIcon: {
         backgroundColor: '#6C4CF1',
         foregroundImage: './assets/android-icon-foreground.png',

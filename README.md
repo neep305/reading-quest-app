@@ -84,8 +84,8 @@ eas submit --profile production --platform android
 eas submit --profile production --platform ios
 ```
 
-- `app.config.js`의 `bundleIdentifier`/`package`는 임시값 `com.neep305.readingquest`입니다.
-  **처음 제출하기 전에 본인 소유 식별자로 확정하세요. 한 번 제출한 뒤에는 바꿀 수 없습니다.**
+- `app.config.js`의 `bundleIdentifier`/`package`는 `com.jason.readingquest`로 확정됐습니다.
+  **한 번 제출한 뒤에는 바꿀 수 없으니 제출 전에 마지막으로 확인하세요.**
 - Android 제출에는 Google Play 서비스 계정 키(`google-service-account.json`, git 제외됨)가 필요합니다.
 - 전체 절차, 개발자 계정/수수료, 아동 대상 정책, 스크린샷 규격은
   [`docs/submission-checklist.md`](docs/submission-checklist.md)를 보세요.
