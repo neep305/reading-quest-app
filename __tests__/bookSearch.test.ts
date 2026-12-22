@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 
 import {
   applyCandidate,
+  googleBooksUrl,
+  googleCoverUrl,
   isbnFromBarcode,
   mergeCandidates,
   normalizeIsbn,
@@ -82,6 +84,21 @@ describe('제공자 응답 파싱', () => {
     });
     assert.equal(parsed[0].title, '어린 왕자');
   });
+  it('Google 표지 URL은 큰 이미지로 변환', () => {
+    assert.equal(
+      googleCoverUrl('http://books.google.com/books?id=x&zoom=1&edge=curl'),
+      'https://books.google.com/books?id=x&zoom=2',
+    );
+    assert.equal(googleCoverUrl(undefined), undefined);
+  });
+  it('Google 검색 URL: 한국어 제한과 API 키', () => {
+    const url = googleBooksUrl('intitle:어린 왕자', 'test-key', 10);
+    assert.ok(url.includes('langRestrict=ko'));
+    assert.ok(url.includes('key=test-key'));
+    assert.ok(url.includes('country=KR'));
+    assert.ok(!googleBooksUrl('The Little Prince').includes('langRestrict'));
+    assert.ok(!googleBooksUrl('어린 왕자').includes('key='));
+  });
   it('깨진 응답에도 안전', () => {
     assert.deepEqual(parseGoogleBooks(null), []);
     assert.deepEqual(parseOpenLibrary({}), []);
@@ -115,6 +132,19 @@ describe('검색 실행 (네트워크 목)', () => {
     if (!key) return { ok: false, status: 404, json: async () => ({}) };
     return { ok: true, status: 200, json: async () => routes[key] };
   };
+
+  it('Google API 키가 있으면 Google 호출에 키가 붙는다', async () => {
+    const called: string[] = [];
+    const fetchFn: FetchLike = async (url) => {
+      called.push(url);
+      return { ok: true, status: 200, json: async () => ({}) };
+    };
+    await searchBooksByQuery('어린 왕자', { fetchFn, keys: { googleBooksApiKey: 'g-key' } });
+    const googleCalls = called.filter((u) => u.includes('googleapis.com'));
+    assert.ok(googleCalls.length >= 2); // intitle + 일반 검색
+    assert.ok(googleCalls.every((u) => u.includes('key=g-key')));
+    assert.ok(googleCalls.some((u) => decodeURIComponent(u.replace(/\+/g, ' ')).includes('intitle:어린 왕자')));
+  });
 
   it('키 없이 Google+OpenLibrary로 검색', async () => {
     const fetchFn = mockFetch({

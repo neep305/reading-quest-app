@@ -27,11 +27,14 @@
   선택한 후보의 표지 이미지를 불러옵니다. 이 과정에서 일반적인 네트워크 요청과 마찬가지로
   기기의 IP 주소가 해당 서비스에 전달됩니다.
 - 도서 검색 제공자:
-  - 기본(키 불필요): Google Books, Open Library
-  - 선택(키 필요): 카카오 책 검색, 네이버 책 검색 — 한국 도서 정확도가 높아집니다.
+  - 1차: Google Books(제목 일치 검색 + 일반 검색, 한국어 결과 제한) + Open Library 보조.
+    키 없이도 동작하지만, Google Cloud Console에서 프로젝트를 만들고 Books API를
+    사용 설정한 뒤 API 키를 발급해 `.env`의 `EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY`에 넣으면
+    본인 프로젝트 쿼터로 호출되어 안정적입니다. 키 제한은 Books API만 허용하고
+    Android 패키지/iOS 번들 ID(`com.jason.readingquest`)로 제한하는 것을 권장합니다.
+  - 2차(앱 등록 후): 카카오 책 검색, 네이버 책 검색 — 한국 도서 정확도가 높아집니다.
     `.env.example`을 참고해 `EXPO_PUBLIC_KAKAO_REST_API_KEY`,
     `EXPO_PUBLIC_NAVER_CLIENT_ID`, `EXPO_PUBLIC_NAVER_CLIENT_SECRET`를 넣으면 활성화됩니다.
-    키가 없어도 앱은 정상 동작합니다.
   - ⚠️ `EXPO_PUBLIC_` 키는 앱 번들에 포함되어 추출될 수 있습니다. 가족용/테스트 단계에서는 괜찮지만,
     공개 서비스로 키울 때는 자체 프록시 서버를 거쳐 호출하는 구성을 권장합니다.
 - 네이티브 모듈(ML Kit OCR, 카메라)이 필요하므로 **Expo Go에서는 표지 OCR과 바코드 스캔이 동작하지 않습니다.**

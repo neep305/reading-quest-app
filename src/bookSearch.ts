@@ -3,8 +3,9 @@ import type { BookCandidate } from './types';
 /**
  * 도서 검색 어댑터.
  *
- * 기본(키 불필요): Google Books + Open Library
- * 선택(키 필요): 카카오 책 검색 / 네이버 책 검색
+ * 1차: Google Books (키 없이도 동작, EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY를 넣으면
+ *   본인 프로젝트 쿼터로 호출되어 안정적이다) + Open Library 보조
+ * 2차(앱 등록 후): 카카오 책 검색 / 네이버 책 검색
  *   - app.config.js 의 extra 또는 환경변수로 키를 넣으면 활성화된다.
  *     EXPO_PUBLIC_KAKAO_REST_API_KEY, EXPO_PUBLIC_NAVER_CLIENT_ID/SECRET
  *   - 주의: EXPO_PUBLIC_ 키는 앱 번들에 포함되므로, 상용 서비스에서는
@@ -15,6 +16,7 @@ import type { BookCandidate } from './types';
  */
 
 export interface BookSearchKeys {
+  googleBooksApiKey?: string;
   kakaoRestApiKey?: string;
   naverClientId?: string;
   naverClientSecret?: string;
@@ -105,6 +107,27 @@ function httpsUrl(url?: string): string | undefined {
   return url.startsWith('http://') ? `https://${url.slice('http://'.length)}` : url;
 }
 
+/** Google Books 표지 URL을 더 큰 이미지로 바꾼다(zoom=1 → zoom=2, 말린 모서리 효과 제거). */
+export function googleCoverUrl(url?: string): string | undefined {
+  const https = httpsUrl(url);
+  if (!https) return undefined;
+  return https.replace(/([?&])zoom=\d+/, '$1zoom=2').replace(/([?&])edge=curl&?/, '$1').replace(/[?&]$/, '');
+}
+
+/** Google Books 검색 URL. 한국어 검색어는 한국어 결과로 제한하고, 키가 있으면 붙인다. */
+export function googleBooksUrl(query: string, apiKey?: string, maxResults = 10): string {
+  const params = new URLSearchParams({
+    q: query,
+    maxResults: String(maxResults),
+    printType: 'books',
+    orderBy: 'relevance',
+    country: 'KR',
+  });
+  if (/[가-힣]/.test(query)) params.set('langRestrict', 'ko');
+  if (apiKey) params.set('key', apiKey);
+  return `https://www.googleapis.com/books/v1/volumes?${params.toString()}`;
+}
+
 export function parseGoogleBooks(json: unknown): BookCandidate[] {
   return asArray(asRecord(json).items).flatMap((item) => {
     const info = asRecord(asRecord(item).volumeInfo);
@@ -122,7 +145,7 @@ export function parseGoogleBooks(json: unknown): BookCandidate[] {
         publisher: asString(info.publisher),
         isbn: asString(isbn13?.identifier) ?? asString(isbn10?.identifier),
         totalPages: asNumber(info.pageCount),
-        coverUrl: httpsUrl(asString(imageLinks.thumbnail) ?? asString(imageLinks.smallThumbnail)),
+        coverUrl: googleCoverUrl(asString(imageLinks.thumbnail) ?? asString(imageLinks.smallThumbnail)),
         publishedDate: asString(info.publishedDate),
       },
     ];
@@ -228,8 +251,9 @@ export function mergeCandidates(candidates: BookCandidate[], query: string, limi
     if (c.totalPages) s += 1;
     if (q && c.title.toLowerCase() === q) s += 6;
     else if (q && c.title.toLowerCase().includes(q)) s += 3;
-    // 한국 도서 정확도가 높은 제공자를 약간 우대
+    // 한국 도서 정확도가 높은 제공자를 약간 우대 (1차 Google, 앱 등록 후 카카오/네이버)
     if (c.source === 'kakao' || c.source === 'naver') s += 1;
+    else if (c.source === 'google') s += 0.5;
     return s;
   };
   return [...byKey.values()].sort((a, b) => score(b) - score(a)).slice(0, limit);
@@ -260,10 +284,12 @@ export async function searchBooksByQuery(query: string, options: SearchOptions =
   const fetchFn = options.fetchFn ?? defaultFetch;
   const keys = options.keys ?? {};
   const tasks: Promise<BookCandidate[]>[] = [
-    safeJson(
-      fetchFn,
-      `https://www.googleapis.com/books/v1/volumes?q=${encodeURIComponent(q)}&maxResults=10&printType=books`,
-    ).then((j) => (j ? parseGoogleBooks(j) : [])),
+    // Google Books 1차: 제목 일치(intitle) 검색과 일반 검색을 함께 돌려 후보를 합친다.
+    // OCR 검색어에 저자/부제가 섞여 있어도 일반 검색이, 제목만 정확해도 intitle이 잡는다.
+    safeJson(fetchFn, googleBooksUrl(`intitle:${q}`, keys.googleBooksApiKey, 10)).then((j) =>
+      j ? parseGoogleBooks(j) : [],
+    ),
+    safeJson(fetchFn, googleBooksUrl(q, keys.googleBooksApiKey, 10)).then((j) => (j ? parseGoogleBooks(j) : [])),
     safeJson(
       fetchFn,
       `https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=10&fields=title,author_name,publisher,isbn,cover_i,number_of_pages_median,first_publish_year`,
@@ -295,10 +321,9 @@ export async function searchBooksByIsbn(isbnRaw: string, options: SearchOptions 
   const fetchFn = options.fetchFn ?? defaultFetch;
   const keys = options.keys ?? {};
   const tasks: Promise<BookCandidate[]>[] = [
-    safeJson(
-      fetchFn,
-      `https://www.googleapis.com/books/v1/volumes?q=isbn:${isbn}&maxResults=5&printType=books`,
-    ).then((j) => (j ? parseGoogleBooks(j) : [])),
+    safeJson(fetchFn, googleBooksUrl(`isbn:${isbn}`, keys.googleBooksApiKey, 5)).then((j) =>
+      j ? parseGoogleBooks(j) : [],
+    ),
     safeJson(
       fetchFn,
       `https://openlibrary.org/search.json?q=isbn:${isbn}&limit=5&fields=title,author_name,publisher,isbn,cover_i,number_of_pages_median,first_publish_year`,
