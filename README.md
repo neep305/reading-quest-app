@@ -30,8 +30,10 @@
   - 1차: Google Books(제목 일치 검색 + 일반 검색, 한국어 결과 제한) + Open Library 보조.
     키 없이도 동작하지만, Google Cloud Console에서 프로젝트를 만들고 Books API를
     사용 설정한 뒤 API 키를 발급해 `.env`의 `EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY`에 넣으면
-    본인 프로젝트 쿼터로 호출되어 안정적입니다. 키 제한은 Books API만 허용하고
-    Android 패키지/iOS 번들 ID(`com.jason.readingquest`)로 제한하는 것을 권장합니다.
+    본인 프로젝트 쿼터로 호출되어 안정적입니다. 키 제한은 API 제한에서 Books API만
+    허용하세요. 애플리케이션 제한은 지금 단계에서는 '없음'으로 두세요 — 하나의 키를
+    Android/iOS 양쪽 REST 호출에 공용으로 쓰기 때문에 한쪽 플랫폼으로 제한하면 다른 쪽이 막힙니다.
+    공개 서비스로 키울 때는 플랫폼별 키 분리나 프록시 서버를 검토하세요.
   - 2차(앱 등록 후): 카카오 책 검색, 네이버 책 검색 — 한국 도서 정확도가 높아집니다.
     `.env.example`을 참고해 `EXPO_PUBLIC_KAKAO_REST_API_KEY`,
     `EXPO_PUBLIC_NAVER_CLIENT_ID`, `EXPO_PUBLIC_NAVER_CLIENT_SECRET`를 넣으면 활성화됩니다.

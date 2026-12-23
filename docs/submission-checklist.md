@@ -10,7 +10,8 @@
 - [ ] 앱 이름 최종 확정: "독서 퀘스트" (스토어에서 중복/상표 확인)
 - [ ] Apple Kids 카테고리 선택 여부 결정 (아래 아동 정책 항목 참고)
 - [ ] Google Books API 키 발급 (1차): Google Cloud Console 프로젝트 → Books API 사용 설정
-      → API 키 발급, Books API만 허용 + 앱 식별자(`com.jason.readingquest`) 제한 권장.
+      → API 키 발급, API 제한은 Books API만 허용, 애플리케이션 제한은 '없음'
+      (양 플랫폼 공용 REST 키라 한쪽으로 제한하면 다른 쪽이 막힘).
       `.env`의 `EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY`에 입력 (키 없어도 동작하나 쿼터 불안정)
 - [ ] 카카오/네이버 책 검색 키 활성화 (2차, 앱 등록 후): 활성화 시 개인정보처리방침에
       전송 대상 추가, 키 노출을 막으려면 프록시 서버 검토
