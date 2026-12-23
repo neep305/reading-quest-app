@@ -21,7 +21,7 @@ import {
 } from '../src/logic';
 import type { ReadingLog, Settings } from '../src/types';
 
-const settings: Settings = { childName: '', dailyGoalMinutes: 15, weeklyGoalBooks: 3 };
+const settings: Settings = { childName: '', dailyGoalMinutes: 15, weeklyGoalBooks: 3, language: 'ko' };
 
 function log(partial: Partial<ReadingLog>): ReadingLog {
   return {

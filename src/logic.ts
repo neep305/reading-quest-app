@@ -155,52 +155,53 @@ export function summarize(logs: ReadingLog[], today: string = todayKey()): Summa
 
 export interface RewardDef {
   id: string;
-  emoji: string;
+  /** src/icons.tsx의 IconName 키 */
+  icon: string;
   name: string;
   description: string;
   unlocked: (s: Summary) => boolean;
 }
 
 export const STICKERS: RewardDef[] = [
-  { id: 'st-chick', emoji: '🐣', name: '아기 병아리', description: '첫 독서 기록', unlocked: (s) => s.logCount >= 1 },
-  { id: 'st-sprout', emoji: '🌱', name: '새싹', description: '기록 3번', unlocked: (s) => s.logCount >= 3 },
-  { id: 'st-rabbit', emoji: '🐰', name: '토끼', description: '완독 1권', unlocked: (s) => s.finishedCount >= 1 },
-  { id: 'st-cat', emoji: '🐱', name: '고양이', description: '완독 3권', unlocked: (s) => s.finishedCount >= 3 },
-  { id: 'st-fox', emoji: '🦊', name: '여우', description: '연속 3일 읽기', unlocked: (s) => s.maxStreak >= 3 },
-  { id: 'st-owl', emoji: '🦉', name: '부엉이', description: '총 100페이지', unlocked: (s) => s.totalPages >= 100 },
-  { id: 'st-panda', emoji: '🐼', name: '판다', description: '총 60분 읽기', unlocked: (s) => s.totalMinutes >= 60 },
-  { id: 'st-unicorn', emoji: '🦄', name: '유니콘', description: '완독 5권', unlocked: (s) => s.finishedCount >= 5 },
-  { id: 'st-rocket', emoji: '🚀', name: '로켓', description: '연속 7일 읽기', unlocked: (s) => s.maxStreak >= 7 },
-  { id: 'st-whale', emoji: '🐳', name: '고래', description: '총 300페이지', unlocked: (s) => s.totalPages >= 300 },
-  { id: 'st-lion', emoji: '🦁', name: '사자', description: '완독 10권', unlocked: (s) => s.finishedCount >= 10 },
-  { id: 'st-butterfly', emoji: '🦋', name: '나비', description: '장르 3가지 읽기', unlocked: (s) => s.genreCount >= 3 },
-  { id: 'st-rainbow', emoji: '🌈', name: '무지개', description: '한 줄 소감 5번', unlocked: (s) => s.noteCount >= 5 },
-  { id: 'st-dragon', emoji: '🐲', name: '용', description: '연속 14일 읽기', unlocked: (s) => s.maxStreak >= 14 },
-  { id: 'st-crown', emoji: '👑', name: '왕관', description: '완독 20권', unlocked: (s) => s.finishedCount >= 20 },
-  { id: 'st-star', emoji: '⭐', name: '황금 별', description: '총 1000페이지', unlocked: (s) => s.totalPages >= 1000 },
+  { id: 'st-chick', icon: 'egg', name: '아기 병아리', description: '첫 독서 기록', unlocked: (s) => s.logCount >= 1 },
+  { id: 'st-sprout', icon: 'sprout', name: '새싹', description: '기록 3번', unlocked: (s) => s.logCount >= 3 },
+  { id: 'st-rabbit', icon: 'rabbit', name: '토끼', description: '완독 1권', unlocked: (s) => s.finishedCount >= 1 },
+  { id: 'st-cat', icon: 'cat', name: '고양이', description: '완독 3권', unlocked: (s) => s.finishedCount >= 3 },
+  { id: 'st-fox', icon: 'fox', name: '여우', description: '연속 3일 읽기', unlocked: (s) => s.maxStreak >= 3 },
+  { id: 'st-owl', icon: 'owl', name: '부엉이', description: '총 100페이지', unlocked: (s) => s.totalPages >= 100 },
+  { id: 'st-panda', icon: 'panda', name: '판다', description: '총 60분 읽기', unlocked: (s) => s.totalMinutes >= 60 },
+  { id: 'st-unicorn', icon: 'unicorn', name: '유니콘', description: '완독 5권', unlocked: (s) => s.finishedCount >= 5 },
+  { id: 'st-rocket', icon: 'rocket', name: '로켓', description: '연속 7일 읽기', unlocked: (s) => s.maxStreak >= 7 },
+  { id: 'st-whale', icon: 'whale', name: '고래', description: '총 300페이지', unlocked: (s) => s.totalPages >= 300 },
+  { id: 'st-lion', icon: 'lion', name: '사자', description: '완독 10권', unlocked: (s) => s.finishedCount >= 10 },
+  { id: 'st-butterfly', icon: 'butterfly', name: '나비', description: '장르 3가지 읽기', unlocked: (s) => s.genreCount >= 3 },
+  { id: 'st-rainbow', icon: 'rainbow', name: '무지개', description: '한 줄 소감 5번', unlocked: (s) => s.noteCount >= 5 },
+  { id: 'st-dragon', icon: 'dragon', name: '용', description: '연속 14일 읽기', unlocked: (s) => s.maxStreak >= 14 },
+  { id: 'st-crown', icon: 'crown', name: '왕관', description: '완독 20권', unlocked: (s) => s.finishedCount >= 20 },
+  { id: 'st-star', icon: 'star', name: '황금 별', description: '총 1000페이지', unlocked: (s) => s.totalPages >= 1000 },
 ];
 
 export const BADGES: RewardDef[] = [
-  { id: 'bd-first-step', emoji: '👣', name: '첫 발걸음', description: '첫 독서 기록', unlocked: (s) => s.logCount >= 1 },
-  { id: 'bd-first-finish', emoji: '🏁', name: '첫 완독', description: '처음으로 책 한 권 완독', unlocked: (s) => s.finishedCount >= 1 },
-  { id: 'bd-finish-3', emoji: '📚', name: '책 세 권', description: '완독 3권', unlocked: (s) => s.finishedCount >= 3 },
-  { id: 'bd-finish-5', emoji: '🎒', name: '책가방 가득', description: '완독 5권', unlocked: (s) => s.finishedCount >= 5 },
-  { id: 'bd-finish-10', emoji: '🏆', name: '열 권 달성', description: '완독 10권', unlocked: (s) => s.finishedCount >= 10 },
-  { id: 'bd-finish-20', emoji: '🥇', name: '스무 권 달성', description: '완독 20권', unlocked: (s) => s.finishedCount >= 20 },
-  { id: 'bd-finish-50', emoji: '💎', name: '독서 보석', description: '완독 50권', unlocked: (s) => s.finishedCount >= 50 },
-  { id: 'bd-streak-3', emoji: '🔥', name: '3일 연속', description: '연속 3일 읽기', unlocked: (s) => s.maxStreak >= 3 },
-  { id: 'bd-streak-7', emoji: '🌟', name: '일주일 연속', description: '연속 7일 읽기', unlocked: (s) => s.maxStreak >= 7 },
-  { id: 'bd-streak-14', emoji: '☄️', name: '2주 연속', description: '연속 14일 읽기', unlocked: (s) => s.maxStreak >= 14 },
-  { id: 'bd-streak-30', emoji: '🌕', name: '한 달 연속', description: '연속 30일 읽기', unlocked: (s) => s.maxStreak >= 30 },
-  { id: 'bd-pages-100', emoji: '📄', name: '100페이지', description: '총 100페이지 읽기', unlocked: (s) => s.totalPages >= 100 },
-  { id: 'bd-pages-500', emoji: '📖', name: '500페이지', description: '총 500페이지 읽기', unlocked: (s) => s.totalPages >= 500 },
-  { id: 'bd-pages-1000', emoji: '🧱', name: '1000페이지 탑', description: '총 1000페이지 읽기', unlocked: (s) => s.totalPages >= 1000 },
-  { id: 'bd-min-60', emoji: '⏰', name: '한 시간 독서', description: '총 60분 읽기', unlocked: (s) => s.totalMinutes >= 60 },
-  { id: 'bd-min-300', emoji: '⌛', name: '다섯 시간 독서', description: '총 300분 읽기', unlocked: (s) => s.totalMinutes >= 300 },
-  { id: 'bd-min-600', emoji: '🕰️', name: '열 시간 독서', description: '총 600분 읽기', unlocked: (s) => s.totalMinutes >= 600 },
-  { id: 'bd-genre-3', emoji: '🧭', name: '장르 탐험가', description: '장르 3가지 읽기', unlocked: (s) => s.genreCount >= 3 },
-  { id: 'bd-note-5', emoji: '✏️', name: '소감 작가', description: '한 줄 소감 5번 쓰기', unlocked: (s) => s.noteCount >= 5 },
-  { id: 'bd-star-3', emoji: '💖', name: '최고의 책', description: '별점 5점 3번 주기', unlocked: (s) => s.fiveStarCount >= 3 },
+  { id: 'bd-first-step', icon: 'footprints', name: '첫 발걸음', description: '첫 독서 기록', unlocked: (s) => s.logCount >= 1 },
+  { id: 'bd-first-finish', icon: 'flag', name: '첫 완독', description: '처음으로 책 한 권 완독', unlocked: (s) => s.finishedCount >= 1 },
+  { id: 'bd-finish-3', icon: 'books', name: '책 세 권', description: '완독 3권', unlocked: (s) => s.finishedCount >= 3 },
+  { id: 'bd-finish-5', icon: 'backpack', name: '책가방 가득', description: '완독 5권', unlocked: (s) => s.finishedCount >= 5 },
+  { id: 'bd-finish-10', icon: 'trophy', name: '열 권 달성', description: '완독 10권', unlocked: (s) => s.finishedCount >= 10 },
+  { id: 'bd-finish-20', icon: 'medal', name: '스무 권 달성', description: '완독 20권', unlocked: (s) => s.finishedCount >= 20 },
+  { id: 'bd-finish-50', icon: 'gem', name: '독서 보석', description: '완독 50권', unlocked: (s) => s.finishedCount >= 50 },
+  { id: 'bd-streak-3', icon: 'flame', name: '3일 연속', description: '연속 3일 읽기', unlocked: (s) => s.maxStreak >= 3 },
+  { id: 'bd-streak-7', icon: 'sparkles', name: '일주일 연속', description: '연속 7일 읽기', unlocked: (s) => s.maxStreak >= 7 },
+  { id: 'bd-streak-14', icon: 'comet', name: '2주 연속', description: '연속 14일 읽기', unlocked: (s) => s.maxStreak >= 14 },
+  { id: 'bd-streak-30', icon: 'moon', name: '한 달 연속', description: '연속 30일 읽기', unlocked: (s) => s.maxStreak >= 30 },
+  { id: 'bd-pages-100', icon: 'page', name: '100페이지', description: '총 100페이지 읽기', unlocked: (s) => s.totalPages >= 100 },
+  { id: 'bd-pages-500', icon: 'book', name: '500페이지', description: '총 500페이지 읽기', unlocked: (s) => s.totalPages >= 500 },
+  { id: 'bd-pages-1000', icon: 'layers', name: '1000페이지 탑', description: '총 1000페이지 읽기', unlocked: (s) => s.totalPages >= 1000 },
+  { id: 'bd-min-60', icon: 'clock', name: '한 시간 독서', description: '총 60분 읽기', unlocked: (s) => s.totalMinutes >= 60 },
+  { id: 'bd-min-300', icon: 'hourglass', name: '다섯 시간 독서', description: '총 300분 읽기', unlocked: (s) => s.totalMinutes >= 300 },
+  { id: 'bd-min-600', icon: 'clock', name: '열 시간 독서', description: '총 600분 읽기', unlocked: (s) => s.totalMinutes >= 600 },
+  { id: 'bd-genre-3', icon: 'compass', name: '장르 탐험가', description: '장르 3가지 읽기', unlocked: (s) => s.genreCount >= 3 },
+  { id: 'bd-note-5', icon: 'pencil', name: '소감 작가', description: '한 줄 소감 5번 쓰기', unlocked: (s) => s.noteCount >= 5 },
+  { id: 'bd-star-3', icon: 'heart', name: '최고의 책', description: '별점 5점 3번 주기', unlocked: (s) => s.fiveStarCount >= 3 },
 ];
 
 export interface RewardState {
@@ -245,6 +246,9 @@ export interface Quest {
   description: string;
   done: boolean;
   progressText: string;
+  current: number;
+  total: number;
+  unit?: 'minutes';
 }
 
 export function todaysQuests(logs: ReadingLog[], settings: Settings, today: string = todayKey()): Quest[] {
@@ -258,6 +262,8 @@ export function todaysQuests(logs: ReadingLog[], settings: Settings, today: stri
       description: '읽은 책을 한 번 기록해요',
       done: todays.length > 0,
       progressText: `${Math.min(todays.length, 1)}/1`,
+      current: Math.min(todays.length, 1),
+      total: 1,
     },
     {
       id: 'q-minutes',
@@ -265,6 +271,9 @@ export function todaysQuests(logs: ReadingLog[], settings: Settings, today: stri
       description: '하루 목표 시간만큼 읽어요',
       done: minutes >= settings.dailyGoalMinutes,
       progressText: `${minutes}/${settings.dailyGoalMinutes}분`,
+      current: minutes,
+      total: settings.dailyGoalMinutes,
+      unit: 'minutes',
     },
     {
       id: 'q-note',
@@ -272,6 +281,8 @@ export function todaysQuests(logs: ReadingLog[], settings: Settings, today: stri
       description: '가장 재미있었던 장면을 적어봐요',
       done: hasNote,
       progressText: hasNote ? '1/1' : '0/1',
+      current: hasNote ? 1 : 0,
+      total: 1,
     },
   ];
 }
@@ -281,6 +292,7 @@ export function todaysQuests(logs: ReadingLog[], settings: Settings, today: stri
 export interface DayStat {
   date: string;
   label: string;
+  weekday: number;
   minutes: number;
   pages: number;
   count: number;
@@ -295,6 +307,7 @@ export function last7Days(logs: ReadingLog[], today: string = todayKey()): DaySt
     result.push({
       date,
       label: labels[parseDateKey(date).getDay()],
+      weekday: parseDateKey(date).getDay(),
       minutes: dayLogs.reduce((s, l) => s + l.minutes, 0),
       pages: dayLogs.reduce((s, l) => s + l.pages, 0),
       count: dayLogs.length,
@@ -322,6 +335,7 @@ export function genreStats(logs: ReadingLog[]): GenreStat[] {
 export interface MonthStat {
   month: string; // YYYY-MM
   label: string;
+  monthNumber: number;
   finished: number;
 }
 
@@ -334,6 +348,7 @@ export function monthlyFinished(logs: ReadingLog[], today: string = todayKey(), 
     result.push({
       month,
       label: `${d.getMonth() + 1}월`,
+      monthNumber: d.getMonth() + 1,
       finished: logs.filter((l) => l.finished && l.date.startsWith(month)).length,
     });
   }

@@ -37,16 +37,20 @@ export interface ReadingLog {
   createdAt: number;
 }
 
+export type Language = 'ko' | 'en';
+
 export interface Settings {
   childName: string;
   dailyGoalMinutes: number;
   weeklyGoalBooks: number;
+  language: Language;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   childName: '',
   dailyGoalMinutes: 15,
   weeklyGoalBooks: 3,
+  language: 'ko',
 };
 
 export interface BookCandidate {
