@@ -64,13 +64,18 @@ npm start
 
 ### EAS 개발 빌드로 실기기 테스트 (OCR·바코드 포함)
 
+자세한 단계별 안내(Expo 계정, EAS 환경변수에 Google Books 키 등록, 설치, 테스트
+체크리스트, 문제 해결)는 [`docs/dev-build.md`](docs/dev-build.md)를 보세요. 요약:
+
 ```bash
 npm install -g eas-cli   # 또는 npx eas-cli@latest
-eas login
+eas login                # Expo 계정 로그인 (없으면 expo.dev에서 가입)
 eas init                 # EAS 프로젝트 생성, projectId가 app.config.js extra에 연결됨
-eas build --profile development --platform android   # 또는 ios
-# 빌드된 개발 앱을 설치한 뒤:
-npx expo start --dev-client
+# Google Books 키를 EAS 개발 환경변수로 등록 (값은 직접 입력, 저장소에 커밋 금지)
+eas env:create --environment development --name EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY --visibility sensitive
+npm run build:dev:android   # Android 개발 빌드 (APK, 내부 배포)
+# 빌드 완료 링크/QR로 폰에 설치한 뒤:
+npm run start:dev
 ```
 
 > 로컬 네이티브 모듈(`modules/reading-ocr`)은 이 저장소에서 네이티브 컴파일(Android/iOS)까지

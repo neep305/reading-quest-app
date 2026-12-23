@@ -43,6 +43,7 @@ module.exports = {
     plugins: [
       // withInfoPlist 모드는 역순 실행되므로 마이크 제거 플러그인을 맨 앞에 둔다.
       './plugins/withNoMicrophone',
+      'expo-dev-client',
       [
         'expo-splash-screen',
         {
@@ -72,8 +73,9 @@ module.exports = {
       ],
     ],
     extra: {
-      // 선택적 도서 검색 API 키. 비워 두면 Google Books/Open Library만 사용한다.
-      // 환경변수 EXPO_PUBLIC_KAKAO_REST_API_KEY 등으로도 주입 가능.
+      // 도서 검색 API 키. 1차 Google Books 키는 EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY로 주입한다
+      // (로컬 .env 또는 EAS 환경변수, 저장소에 커밋하지 않는다).
+      // 카카오/네이버는 앱 등록 후 EXPO_PUBLIC_KAKAO_REST_API_KEY 등으로 주입 가능.
       // 주의: EXPO_PUBLIC_ 키는 앱 번들에 포함된다. 상용 배포 시 프록시 서버 권장 (README 참고).
       kakaoRestApiKey: process.env.EXPO_PUBLIC_KAKAO_REST_API_KEY ?? '',
       naverClientId: process.env.EXPO_PUBLIC_NAVER_CLIENT_ID ?? '',
