@@ -15,6 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import * as ImagePicker from 'expo-image-picker';
 import { CameraView, useCameraPermissions } from 'expo-camera';
 import Svg, { Circle } from 'react-native-svg';
+import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { BookCandidate, Genre, ReadingLog, Settings } from './src/types';
 import { DEFAULT_SETTINGS, GENRES } from './src/types';
@@ -110,6 +111,15 @@ function ProgressBar({ rate, color = '#6C4CF1' }: { rate: number; color?: string
 }
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AppRoot />
+    </SafeAreaProvider>
+  );
+}
+
+function AppRoot() {
+  const insets = useSafeAreaInsets();
   const [loaded, setLoaded] = useState(false);
   const [logs, setLogs] = useState<ReadingLog[]>([]);
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
@@ -190,7 +200,7 @@ export default function App() {
   return (
     <View style={styles.container}>
       <StatusBar style="dark" />
-      <View style={styles.header}>
+      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
         <Text style={styles.headerTitle}>독서 퀘스트</Text>
         <Text style={styles.headerSub}>Lv.{level.current.level} {level.current.name} · 🔥 {summary.streak}일 연속</Text>
       </View>
@@ -222,7 +232,7 @@ export default function App() {
           />
         )}
       </ScrollView>
-      <View style={styles.tabBar}>
+      <View style={[styles.tabBar, { paddingBottom: Math.max(insets.bottom, 10) + 8 }]}>
         {TABS.map((t) => (
           <Pressable key={t.id} style={styles.tabItem} onPress={() => setTab(t.id)} accessibilityRole="button">
             <Text style={{ fontSize: 20, opacity: tab === t.id ? 1 : 0.45 }}>{t.emoji}</Text>
@@ -901,7 +911,7 @@ function DetailModal({ log, onClose, onEdit, onDelete }: {
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: '#FFF8EC' },
   center: { alignItems: 'center', justifyContent: 'center', gap: 12 },
-  header: { paddingTop: 52, paddingHorizontal: 20, paddingBottom: 10 },
+  header: { paddingHorizontal: 20, paddingBottom: 10 },
   headerTitle: { fontSize: 26, fontWeight: '900', color: '#3B2A6D' },
   headerSub: { color: '#7A6FA0', fontWeight: '700', marginTop: 2 },
   body: { flex: 1 },
@@ -960,7 +970,7 @@ const styles = StyleSheet.create({
   rewardCard: { width: '31%', minWidth: 100, backgroundColor: '#FFFFFF', borderRadius: 16, padding: 12, alignItems: 'center', gap: 4 },
   tabBar: {
     flexDirection: 'row', backgroundColor: '#FFFFFF', borderTopWidth: 1, borderTopColor: '#EFE9FF',
-    paddingTop: 8, paddingBottom: 22,
+    paddingTop: 8,
   },
   tabItem: { flex: 1, alignItems: 'center', gap: 2 },
   tabLabel: { fontSize: 12, color: '#7A6FA0', fontWeight: '700' },
