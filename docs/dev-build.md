@@ -46,7 +46,7 @@ EAS 클라우드 빌드는 로컬 `.env`를 읽지 않으므로, 키를 EAS 환�
 값은 명령 실행 중 직접 입력하세요. **키를 저장소 파일이나 채팅에 넣지 마세요.**
 
 ```bash
-eas env:create --environment development \
+eas env:set --environment development \
   --name EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY --visibility sensitive
 # 프롬프트에 키 값을 붙여 넣기
 eas env:list --environment development   # 등록됐는지 이름만 확인

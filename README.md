@@ -72,7 +72,7 @@ npm install -g eas-cli   # 또는 npx eas-cli@latest
 eas login                # Expo 계정 로그인 (없으면 expo.dev에서 가입)
 eas init                 # EAS 프로젝트 생성, projectId가 app.config.js extra에 연결됨
 # Google Books 키를 EAS 개발 환경변수로 등록 (값은 직접 입력, 저장소에 커밋 금지)
-eas env:create --environment development --name EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY --visibility sensitive
+eas env:set --environment development --name EXPO_PUBLIC_GOOGLE_BOOKS_API_KEY --visibility sensitive
 npm run build:dev:android   # Android 개발 빌드 (APK, 내부 배포)
 # 빌드 완료 링크/QR로 폰에 설치한 뒤:
 npm run start:dev
