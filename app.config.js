@@ -5,6 +5,7 @@ module.exports = {
   expo: {
     name: '독서 퀘스트',
     slug: 'reading-quest-app',
+    owner: 'jasonnam305',
     version: '1.0.0',
     orientation: 'portrait',
     icon: './assets/icon.png',
@@ -81,8 +82,8 @@ module.exports = {
       naverClientId: process.env.EXPO_PUBLIC_NAVER_CLIENT_ID ?? '',
       naverClientSecret: process.env.EXPO_PUBLIC_NAVER_CLIENT_SECRET ?? '',
       eas: {
-        // `eas init` 실행 시 자동으로 채워진다.
-        projectId: process.env.EAS_PROJECT_ID ?? '',
+        // EAS 프로젝트 @jasonnam305/reading-quest-app (동적 설정이라 eas init이 자동 기록 불가).
+        projectId: '8b6462df-09bf-4ecb-9597-9448b2060845',
       },
     },
   },
