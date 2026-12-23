@@ -389,10 +389,11 @@ function AppRoot() {
           const active = tab === item.id;
           return (
             <Pressable key={item.id} style={styles.tabItem} onPress={() => setTab(item.id)} accessibilityRole="button">
-              <View style={[styles.tabIconWrap, active && styles.tabIconWrapActive]}>
-                <Icon name={item.icon} size={23} color={active ? '#FFFFFF' : '#A79BCB'} />
+              <View style={styles.tabIconWrap}>
+                <Icon name={item.icon} size={25} color={active ? COLORS.purpleDark : '#B9AED6'} />
               </View>
               <Text style={[styles.tabLabel, active && styles.tabLabelActive]}>{t(item.labelKey)}</Text>
+              <View style={[styles.tabUnderline, active && styles.tabUnderlineActive]} />
             </Pressable>
           );
         })}
@@ -1515,11 +1516,10 @@ const styles = StyleSheet.create({
   tabIconWrap: {
     width: 46, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center',
   },
-  tabIconWrapActive: {
-    backgroundColor: COLORS.purple, borderBottomWidth: 3, borderBottomColor: COLORS.purpleDark,
-  },
-  tabLabel: { fontSize: 12, color: '#A79BCB', fontWeight: '700' },
-  tabLabelActive: { color: COLORS.purple, fontWeight: '900' },
+  tabLabel: { fontSize: 12, color: '#B9AED6', fontWeight: '700' },
+  tabLabelActive: { color: COLORS.purpleDark, fontWeight: '900' },
+  tabUnderline: { width: 34, height: 4, borderRadius: 99, backgroundColor: 'transparent' },
+  tabUnderlineActive: { backgroundColor: '#3B1E9E' },
   // 모달
   modalBackdrop: { flex: 1, backgroundColor: 'rgba(46,36,82,0.5)', justifyContent: 'center', padding: 20 },
   modalCard: {
